@@ -2,7 +2,7 @@ from datetime import date
 from pydantic import BaseModel
 from pydantic import Field
 from pydantic import ConfigDict
-
+from pydantic import BaseModel, Field, ConfigDict, EmailStr
 
 # Validate vehicle information entered by the user
 class VehicleCreate(BaseModel):
@@ -45,3 +45,40 @@ class MaintenanceResponse(MaintenanceCreate):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+    # Information required to register an account
+class UserCreate(BaseModel):
+
+    email: EmailStr
+
+    password: str = Field(
+        min_length=12,
+        max_length=128
+    )
+
+
+# Information required to log in
+class UserLogin(BaseModel):
+
+    email: EmailStr
+
+    password: str = Field(
+        min_length=1,
+        max_length=128
+    )
+
+
+# User information returned by the API
+class UserResponse(BaseModel):
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    email: EmailStr
+
+
+# Authentication token returned after login
+class TokenResponse(BaseModel):
+
+    access_token: str
+    token_type: str

@@ -1,12 +1,13 @@
 import os
+from dotenv import load_dotenv
 from pathlib import Path
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 
 # Location of the SQLite database
-DB = Path(__file__).resolve().parent.parent / "carcare_v02.db"
-
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+DB = Path(__file__).resolve().parent.parent / "carcare_v03.db"
 # Get the database URL from the environment
 DATABASE_URL = os.getenv("DATABASE_URL")
 

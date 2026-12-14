@@ -6,39 +6,62 @@ CarCare is a web application designed to help vehicle owners manage their vehicl
 
 The application uses a React frontend connected to a FastAPI REST API, with SQLAlchemy and SQLite for database management.
 
-## Current Version – V0.2
+## Current Version – V0.3
 
 ### Implemented Features
 
+- User registration, login and logout.
+- Secure password hashing using Argon2.
+- JWT authentication with a 30-minute expiration time.
+- Protected API endpoints and user-specific data.
 - Add, view, update and delete vehicles.
-- Store vehicle registration numbers, VINs and mileage.
+- Store registration numbers, VINs and vehicle mileage.
 - Add, view, update and delete maintenance records.
 - Filter maintenance records by vehicle.
-- Automatically delete associated maintenance records when a vehicle is deleted.
-- Display vehicle count, maintenance record count and total expenses.
+- Cascade deletion of associated maintenance records.
+- Dashboard displaying vehicle count, record count and total expenses.
 - Server-side input validation.
 - Responsive frontend layout.
-- Automated backend tests using Pytest.
+- Automated backend testing.
+
+### Maintenance Prediction Library
+
+- Calculate recommended future service dates and mileage.
+- Calculate remaining kilometres and days until the next service.
+- Identify overdue maintenance services.
+- Calculate total maintenance expenses.
+- Identify the latest maintenance record for each service type.
 
 ## Technologies Used
 
-- Python
-- FastAPI
-- SQLAlchemy
-- SQLite
-- React
-- TypeScript
-- Vite
-- CSS
-- Pytest
-- Git and GitHub
+- Backend: Python, FastAPI, SQLAlchemy, SQLite and Pydantic.
+- Frontend: React, TypeScript, Vite and CSS.
+- Security: Argon2, JWT and Python-dotenv.
+- Testing: Pytest and FastAPI TestClient.
+- Version Control: Git and GitHub.
 
 ## Running the Backend
 
-Navigate to the backend directory.
+Navigate to the backend directory and install the dependencies.
 
 ```bash
+cd backend
 python -m pip install -r requirements.txt
+```
+
+Create a `.env` file using `.env.example` as a reference.
+
+Generate a secret key using:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Add the generated key to the `.env` file as `SECRET_KEY`.
+
+Start the backend server:
+
+```bash
 python -m uvicorn app.main:app --reload
 ```
 
@@ -46,18 +69,19 @@ API documentation: http://localhost:8000/docs
 
 ## Running the Frontend
 
-Navigate to the frontend directory.
+Open a separate terminal from the project root.
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
 
 Frontend: http://localhost:5173
 
-## Testing
+## Automated Testing
 
-The backend contains 25 automated test cases covering vehicle management, maintenance management, input validation, database relationships and API availability.
+The automated test suite covers vehicle and maintenance CRUD operations, input validation, authentication, access control, database relationships and maintenance predictions.
 
 Run the tests from the backend directory:
 
@@ -65,37 +89,29 @@ Run the tests from the backend directory:
 python -m pytest tests/ -v
 ```
 
-A separate temporary SQLite database is used during testing to prevent changes to the main application database.
+A separate temporary SQLite database is used during testing to prevent changes to the development database. All automated tests passed during local development.
 
 ## Version History
 
 ### V0.1 – Initial Prototype
-
-- Initial frontend and backend implementation.
-- Basic vehicle creation, viewing and deletion.
-- Local SQLite database.
+- Initial frontend, backend and basic vehicle management.
 
 ### V0.2 – Database and REST API
+- SQLAlchemy integration, complete CRUD operations and automated API testing.
 
-- SQLAlchemy database integration.
-- Complete vehicle and maintenance CRUD operations.
-- Database relationships and cascade deletion.
-- Input validation.
-- Automated API testing.
-- Updated frontend with maintenance management.
+### V0.3 – Authentication and Maintenance Predictions
+- User authentication, access control, custom maintenance library and extended automated testing.
 
 ## Planned Features
 
-- User registration and login.
-- User-specific vehicle management.
-- Maintenance prediction library.
-- Registration-based vehicle history checker.
-- Expense charts and improved dashboard.
-- Docker containerisation.
-- PostgreSQL database.
-- AWS cloud deployment.
-- Automated CI/CD pipeline.
+- Improved dashboard, sidebar navigation and Bootstrap integration.
+- Monthly maintenance expense charts and overdue service alerts.
+- Docker containerisation and PostgreSQL integration.
+- AWS deployment, Terraform and automated CI/CD.
+- Registration-based vehicle history checker, subject to API availability.
 
 ## Current Limitations
 
-The current version is intended for local development and does not yet include authentication or access control. External vehicle history services and cloud deployment will be introduced in later versions.
+Maintenance predictions use predefined service intervals rather than manufacturer-specific recommendations. Authentication tokens are stored in memory, requiring users to log in again after refreshing. Logout does not revoke previously issued tokens.
+
+The application is currently intended for local development. Cloud deployment and external vehicle history integration are planned for later versions.

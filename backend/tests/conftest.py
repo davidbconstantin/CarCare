@@ -1,39 +1,46 @@
+import os
+
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy import event
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker
 
+# Secret key used only for automated testing
+os.environ["SECRET_KEY"] = "carcare-automated-testing-key-not-for-production"
+
 from app.main import app
-from app.database import Base
-from app.database import get_db
+from app.database import Base, get_db
 
 
 # Create a separate database for testing
 @pytest.fixture
-def client(tmp_path):
+def anonymous_client(tmp_path):
 
-    database_path = tmp_path / "test_carcare.db"
+    database = tmp_path / "test.db"
 
     engine = create_engine(
-        f"sqlite:///{database_path}",
+        f"sqlite:///{database}",
         connect_args={"check_same_thread": False}
     )
 
-    # Enable foreign keys in the testing database
+    # Enable foreign key relationships
     @event.listens_for(engine, "connect")
     def enable_foreign_keys(connection, record):
+
         cursor = connection.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.close()
 
-    TestingSession = sessionmaker(bind=engine)
+    TestingSession = sessionmaker(
+        autocommit=False,
+        autoflush=False,
+        bind=engine
+    )
 
-    # Create the testing tables
     Base.metadata.create_all(bind=engine)
 
-    # Use the testing database instead of the main database
     def override_get_db():
+
         db = TestingSession()
 
         try:
@@ -47,8 +54,40 @@ def client(tmp_path):
 
     try:
         yield test_client
+
     finally:
-        # Clean up after each test
         test_client.close()
         app.dependency_overrides.clear()
         engine.dispose()
+
+
+# Create an authenticated client for protected endpoints
+@pytest.fixture
+def client(anonymous_client):
+
+    account = {
+        "email": "testing@example.com",
+        "password": "TestingPassword2026!"
+    }
+
+    response = anonymous_client.post(
+        "/auth/register",
+        json=account
+    )
+
+    assert response.status_code == 201
+
+    response = anonymous_client.post(
+        "/auth/login",
+        json=account
+    )
+
+    assert response.status_code == 200
+
+    token = response.json()["access_token"]
+
+    anonymous_client.headers.update({
+        "Authorization": f"Bearer {token}"
+    })
+
+    return anonymous_client

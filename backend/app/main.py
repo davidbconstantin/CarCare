@@ -6,6 +6,7 @@ from .database import Base
 from .database import engine
 from .routers import vehicles
 from .routers import records
+from .routers import users
 
 
 # Create the database tables when the API starts
@@ -18,7 +19,7 @@ async def lifespan(app: FastAPI):
 # Create the FastAPI application
 app = FastAPI(
     title="CarCare API",
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan
 )
 
@@ -38,7 +39,7 @@ app.add_middleware(
 # Add the vehicle and maintenance routes
 app.include_router(vehicles.router)
 app.include_router(records.router)
-
+app.include_router(users.router)
 
 # Main endpoint
 @app.get("/")
