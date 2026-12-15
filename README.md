@@ -102,13 +102,31 @@ A separate temporary SQLite database is used during testing to prevent changes t
 ### V0.3 – Authentication and Maintenance Predictions
 - User authentication, access control, custom maintenance library and extended automated testing.
 
-## Planned Features
+## V0.4 - Frontend Dashboard and Analytics
 
-- Improved dashboard, sidebar navigation and Bootstrap integration.
-- Monthly maintenance expense charts and overdue service alerts.
-- Docker containerisation and PostgreSQL integration.
-- AWS deployment, Terraform and automated CI/CD.
-- Registration-based vehicle history checker, subject to API availability.
+This version improves the frontend interface and introduces separate pages for vehicle management, maintenance records, expenses and service alerts.
+
+### Implemented Features
+
+- Responsive sidebar navigation.
+- Dashboard with vehicle and maintenance statistics.
+- Monthly expense charts using Recharts.
+- Expense filtering by vehicle.
+- Total and average maintenance cost calculations.
+- Service predictions based on maintenance history.
+- Visual indicators for upcoming and overdue services.
+- Reusable React components.
+- Bootstrap styling and Lucide icons.
+
+The frontend communicates with the FastAPI backend through REST API requests. Existing authentication and access control remain in place.
+
+### Remaining Development
+
+- Docker containerisation.
+- PostgreSQL production database.
+- Automated CI/CD pipeline using GitHub Actions.
+- AWS infrastructure using Terraform.
+- Cloud deployment and final application testing.
 
 ## Current Limitations
 

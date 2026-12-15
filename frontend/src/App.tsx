@@ -2,6 +2,12 @@ import { useState, type FormEvent } from 'react';
 import { loginUser, registerUser, setToken } from './api';
 import Garage from './Garage';
 import './App.css';
+import Layout from './components/Layout';
+
+// Pages
+import Dashboard from './pages/Dashboard';
+import Expenses from './pages/Expenses';
+import ServiceAlerts from './pages/ServiceAlerts';
 
 export default function App() {
 
@@ -14,6 +20,8 @@ export default function App() {
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
     const [busy, setBusy] = useState(false);
+
+    const [currentPage, setCurrentPage] = useState('Dashboard');
 
     // Handle login and registration
     async function handleSubmit(event: FormEvent) {
@@ -67,24 +75,41 @@ export default function App() {
         setMessage('');
     }
 
-    // Display the garage after login
-    if (loggedIn) {
+        
+  if (loggedIn) {
+    return (
+        <Layout
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            logout={logout}
+            email={email}
+        >
 
-        return (
-            <>
-                <div className="account-bar">
-                    <span>{email}</span>
+            {currentPage === 'Dashboard' ? (
 
-                    <button onClick={logout}>
-                        Logout
-                    </button>
-                </div>
+                <Dashboard />
 
-                <Garage />
-            </>
-        );
-    }
+            ) : currentPage === 'My Garage' ? (
 
+                <Garage key="vehicles" page="vehicles" />
+
+            ) : currentPage === 'Maintenance' ? (
+
+                <Garage key="maintenance" page="maintenance" />
+
+            ) : currentPage === 'Expenses' ? (
+
+                <Expenses />
+
+            ) : currentPage === 'Service Alerts' ? (
+
+                <ServiceAlerts />
+
+            ) : null}
+
+        </Layout>
+    );
+}
     // Display login and registration
     return (
 

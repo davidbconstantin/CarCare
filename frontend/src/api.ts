@@ -13,6 +13,8 @@ const API = 'http://localhost:8000';
 // Store the token while the application is open
 let token = '';
 
+import type { VehicleInsights } from './types';
+
 export function setToken(value: string) {
     token = value;
 }
@@ -195,8 +197,11 @@ export async function deleteRecord(id: number) {
     return response.json();
 }
 
-// Get maintenance predictions
-export async function getVehicleInsights(id: number) {
+// Retrieve maintenance predictions for a vehicle
+export async function getVehicleInsights(
+    id: number
+): Promise<VehicleInsights> {
+
     const response = await fetch(
         `${API}/vehicles/${id}/insights`,
         {
@@ -205,7 +210,7 @@ export async function getVehicleInsights(id: number) {
     );
 
     if (!response.ok) {
-        throw new Error('Could not load maintenance insights');
+        throw new Error('Failed to retrieve vehicle insights');
     }
 
     return response.json();

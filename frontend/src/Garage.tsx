@@ -37,7 +37,11 @@ const emptyRecord = {
 };
 
 
-export default function Garage() {
+interface GarageProps {
+    page?: "vehicles" | "maintenance";
+}
+
+export default function Garage({ page = "vehicles" }: GarageProps) {
 
     const [vehicles, setVehicles] = useState<Vehicle[]>([]);
     const [records, setRecords] = useState<MaintenanceRecord[]>([]);
@@ -327,31 +331,15 @@ export default function Garage() {
     }
 
 
-    // Calculate total maintenance expenses
-    let totalCost = 0;
-
-    for (const record of records) {
-        totalCost = totalCost + record.cost;
-    }
-
-
     return (
 
         <>
 
-            <header className="header">
-                <strong>CarCare</strong>
-                <span>V0.3</span>
-            </header>
-
-            <main>
-
-                <h1>My Garage</h1>
-
+            <div className="garage-content">
+                <h1>{page === "vehicles" ? "My Garage" : "Maintenance"}</h1>
                 <p className="subtitle">
-                    Manage your vehicles and maintenance records.
+                    {page === "vehicles" ? "Manage your vehicles." : "Manage your service and repair records."}
                 </p>
-
 
                 {/* Display error and success messages */}
 
@@ -370,28 +358,8 @@ export default function Garage() {
                 {loading && <p>Loading vehicle information...</p>}
 
 
-                {/* Dashboard statistics */}
-
-                <section className="statistics">
-
-                    <div className="panel stat">
-                        <p>Total vehicles</p>
-                        <h2>{vehicles.length}</h2>
-                    </div>
-
-                    <div className="panel stat">
-                        <p>Maintenance records</p>
-                        <h2>{records.length}</h2>
-                    </div>
-
-                    <div className="panel stat">
-                        <p>Total expenses</p>
-                        <h2>€{totalCost.toFixed(2)}</h2>
-                    </div>
-
-                </section>
-
-
+                {page === "vehicles" && (
+                    <>
                 {/* Vehicle form */}
 
                 <section className="panel">
@@ -590,6 +558,11 @@ export default function Garage() {
                 </section>
 
 
+                    </>
+                )}
+
+                {page === "maintenance" && (
+                    <>
                 {/* Maintenance form */}
 
                 <section className="panel">
@@ -847,11 +820,9 @@ export default function Garage() {
 
                 </section>
 
-                <footer>
-                    CarCare V0.3 - Vehicle Maintenance Tracker
-                </footer>
-
-            </main>
+                    </>
+                )}
+            </div>
 
         </>
 
