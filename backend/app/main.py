@@ -7,6 +7,7 @@ from .database import engine
 from .routers import vehicles
 from .routers import records
 from .routers import users
+import os
 
 
 # Create the database tables when the API starts
@@ -24,17 +25,27 @@ app = FastAPI(
 )
 
 
-# Allow the frontend to communicate with the backend
+# Allowed frontend addresses
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
+# Get the frontend URL from Render
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    origins.append(frontend_url.rstrip("/"))
+
+
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=origins,
+    allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "DELETE"],
     allow_headers=["*"]
 )
-
 
 # Add the vehicle and maintenance routes
 app.include_router(vehicles.router)

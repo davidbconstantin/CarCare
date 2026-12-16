@@ -7,8 +7,8 @@
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f1f5f9;
-    color: #1e293b;
+    background-color: #f4f6f5;
+    color: #17251f;
 }
 
 #root {
@@ -22,7 +22,7 @@ body {
 /* Header */
 
 .header {
-    background-color: #172337;
+    background-color: #17251f;
     color: white;
     padding: 20px 30px;
     display: flex;
@@ -66,7 +66,7 @@ h3 {
 }
 
 .subtitle {
-    color: #64748b;
+    color: #596960;
     margin-bottom: 25px;
 }
 
@@ -75,7 +75,7 @@ h3 {
 
 .panel {
     background-color: white;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dfe6e1;
     border-radius: 8px;
     padding: 24px;
     margin-bottom: 20px;
@@ -91,7 +91,7 @@ h3 {
 }
 
 .stat p {
-    color: #64748b;
+    color: #596960;
     margin-top: 0;
 }
 
@@ -124,18 +124,18 @@ textarea {
     width: 100%;
     padding: 11px;
     border: 1px solid #cbd5e1;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 14px;
     font-family: inherit;
     background-color: white;
-    color: #1e293b;
+    color: #17251f;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid #93c5fd;
-    border-color: #2563eb;
+    outline: 2px solid #a3e6c1;
+    border-color: #087b49;
 }
 
 textarea {
@@ -147,17 +147,17 @@ textarea {
 /* Buttons */
 
 button {
-    background-color: #2563eb;
+    background-color: #087b49;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     padding: 10px 18px;
     font-size: 14px;
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #1d4ed8;
+    background-color: #05643b;
 }
 
 button:disabled {
@@ -189,7 +189,7 @@ button:disabled {
 }
 
 .cancel {
-    background-color: #64748b;
+    background-color: #596960;
 }
 
 .cancel:hover {
@@ -205,7 +205,7 @@ button:disabled {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #dfe6e1;
     padding: 20px 0;
 }
 
@@ -230,7 +230,7 @@ button:disabled {
 .record .cost {
     font-size: 18px;
     font-weight: bold;
-    color: #1e293b;
+    color: #17251f;
 }
 
 .notes {
@@ -250,7 +250,7 @@ button:disabled {
     border: 1px solid #fca5a5;
     color: #991b1b;
     padding: 14px;
-    border-radius: 5px;
+    border-radius: 8px;
 }
 
 .success {
@@ -258,7 +258,7 @@ button:disabled {
     border: 1px solid #86efac;
     color: #166534;
     padding: 14px;
-    border-radius: 5px;
+    border-radius: 8px;
 }
 
 
@@ -266,7 +266,7 @@ button:disabled {
 
 footer {
     text-align: center;
-    color: #64748b;
+    color: #596960;
     font-size: 13px;
     padding: 20px;
 }
@@ -311,7 +311,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #eef1f5;
+    background: #e9f4ed;
     padding: 20px;
     box-sizing: border-box;
 }
@@ -322,12 +322,12 @@ footer {
     background: white;
     padding: 35px;
     box-sizing: border-box;
-    border-radius: 10px;
+    border-radius: 14px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .auth-card h1 {
-    color: #172337;
+    color: #17251f;
     margin-bottom: 5px;
 }
 
@@ -344,23 +344,23 @@ footer {
 .auth-card input {
     padding: 12px;
     border: 1px solid #cccccc;
-    border-radius: 5px;
+    border-radius: 8px;
     width: 100%;
     box-sizing: border-box;
 }
 
 .auth-card button {
     padding: 12px;
-    background: #2563eb;
+    background: #087b49;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
 }
 
 .auth-card .auth-switch {
     background: transparent;
-    color: #2563eb;
+    color: #087b49;
     width: 100%;
     margin-top: 15px;
 }
@@ -390,7 +390,7 @@ footer {
     background: #dc2626;
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     padding: 8px 15px;
     cursor: pointer;
 }
@@ -400,7 +400,7 @@ footer {
 .app-layout {
     display: flex;
     min-height: 100vh;
-    background: #f1f5f9;
+    background: #f4f6f5;
 }
 
 /* Sidebar */
@@ -408,7 +408,7 @@ footer {
 .sidebar {
     width: 240px;
     flex-shrink: 0;
-    background: #172337;
+    background: #17251f;
     color: white;
     padding: 24px 16px;
     display: flex;
@@ -465,7 +465,7 @@ footer {
 }
 
 .sidebar .nav-item.active {
-    background: #2563eb;
+    background: #087b49;
     color: white;
 }
 
@@ -494,18 +494,18 @@ footer {
     justify-content: space-between;
     background: white;
     padding: 20px 30px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #dfe6e1;
 }
 
 .topbar h2 {
     font-size: 22px;
-    color: #172337;
+    color: #17251f;
     margin: 0;
 }
 
 .user-details {
     font-size: 14px;
-    color: #64748b;
+    color: #596960;
     overflow-wrap: anywhere;
 }
 
@@ -556,18 +556,18 @@ footer {
 .dashboard-heading h1 {
     font-size: 28px;
     font-weight: 600;
-    color: #172337;
+    color: #17251f;
 }
 
 .dashboard-heading p {
-    color: #64748b;
+    color: #596960;
 }
 
 .stat-card {
     background: white;
     padding: 22px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    border: 1px solid #dfe6e1;
     height: 100%;
 }
 
@@ -575,8 +575,8 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #eff6ff;
-    color: #2563eb;
+    background: #e5f6eb;
+    color: #087b49;
     width: 45px;
     height: 45px;
     border-radius: 8px;
@@ -584,13 +584,13 @@ footer {
 }
 
 .stat-card p {
-    color: #64748b;
+    color: #596960;
     font-size: 14px;
     margin-bottom: 8px;
 }
 
 .stat-card h2 {
-    color: #172337;
+    color: #17251f;
     font-size: 28px;
     font-weight: 600;
     margin: 0;
@@ -599,13 +599,13 @@ footer {
 .dashboard-panel {
     background: white;
     padding: 25px;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    border: 1px solid #dfe6e1;
+    border-radius: 14px;
     margin-bottom: 25px;
 }
 
 .dashboard-panel h3 {
-    color: #172337;
+    color: #17251f;
     font-size: 19px;
     font-weight: 600;
     margin-bottom: 20px;
@@ -620,19 +620,19 @@ footer {
 .garage-content h1 {
     font-size: 28px;
     font-weight: 600;
-    color: #172337;
+    color: #17251f;
 }
 
 .garage-content .subtitle {
-    color: #64748b;
+    color: #596960;
     margin-bottom: 25px;
 }
 
 .garage-content .panel {
     background: white;
     padding: 25px;
-    border-radius: 10px;
-    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    border: 1px solid #dfe6e1;
     margin-bottom: 25px;
 }
 
@@ -648,7 +648,7 @@ footer {
     padding: 20px;
     border-radius: 8px;
     margin-bottom: 15px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dfe6e1;
 }
 
 .service-overdue {
@@ -691,4 +691,35 @@ footer {
 .service-alert strong {
     display: block;
     font-size: 15px;
+}
+/* Updated automotive theme */
+.sidebar { background: white; color: #17251f; border-right: 1px solid #dfe6e1; }
+.sidebar-logo { color: #087b49; }
+.sidebar-logo h2 { color: #17251f; font-weight: 800; letter-spacing: -1px; }
+.sidebar-label, .sidebar-bottom small { color: #596960; }
+.sidebar .nav-item { color: #43564b; font-weight: 600; }
+.sidebar .nav-item:hover { background: #e5f6eb; color: #05643b; }
+.sidebar .nav-item.active { background: #087b49; color: white; }
+.dashboard-heading { background: #e5f6eb; padding: 28px; border-radius: 14px; }
+.dashboard-heading h1, .garage-content h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.8px; }
+.dashboard-heading p { margin-bottom: 0; }
+.panel, .stat-card, .dashboard-panel { box-shadow: 0 3px 12px rgba(23,37,31,0.05); }
+.stat-icon { border-radius: 50%; }
+.stat-card h2 { font-weight: 700; }
+button { font-weight: 600; }
+button:focus-visible { outline: 3px solid #087b49; outline-offset: 3px; }
+.auth-card { max-width: 440px; border: 1px solid #dfe6e1; }
+.auth-card h1 { color: #087b49; font-size: 36px; font-weight: 800; }
+.auth-card button:hover { background: #05643b; }
+.auth-card .auth-switch:hover { background: #e5f6eb; color: #05643b; }
+.form-select:focus, .form-control:focus { border-color: #087b49; box-shadow: 0 0 0 3px #d5f1df; }
+.recharts-bar-rectangle path, .recharts-bar-rectangle rect { fill: #087b49; }
+.dashboard-panel .table th { background: #f4f6f5; color: #43564b; }
+.dashboard-panel .table td, .dashboard-panel .table th { padding: 14px; vertical-align: middle; }
+.service-alert.alert-warning { background: #fff8e6; color: #805500; border-left: 4px solid #d69e20; }
+@media (max-width: 768px) {
+    .dashboard-heading { padding: 18px; }
+    .dashboard-heading h1, .garage-content h1 { font-size: 25px; }
+    .auth-card { padding: 25px; }
+    .dashboard-panel, .garage-content .panel { padding: 16px; }
 }

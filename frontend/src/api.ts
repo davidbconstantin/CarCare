@@ -8,8 +8,12 @@ import type {
     TokenResponse
 } from './types';
 
-const API = 'http://localhost:8000';
-
+// Get the API address based on the environment
+const API = import.meta.env.VITE_API_URL ||
+    (import.meta.env.PROD
+        ? '/api'
+        : 'http://localhost:8000');
+    
 // Store the token while the application is open
 let token = '';
 

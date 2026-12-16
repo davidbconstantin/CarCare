@@ -1,0 +1,48 @@
+services:
+
+  # PostgreSQL database
+  database:
+    image: postgres:16-alpine
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: carcare
+      POSTGRES_USER: carcare
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carcare -d carcare"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # FastAPI backend
+  backend:
+    build: ./backend
+    restart: unless-stopped
+
+    environment:
+      DATABASE_URL: postgresql+psycopg://carcare:${DB_PASSWORD}@database:5432/carcare
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY}
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+  # React frontend
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      - backend
+
+# Keep database records after containers stop
+volumes:
+  postgres_data:
