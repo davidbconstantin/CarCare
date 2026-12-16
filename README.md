@@ -1,65 +1,37 @@
 # CarCare – Vehicle Maintenance Tracker
 
-## Project Overview
+CarCare is a web application that allows users to manage their vehicles, maintenance records and expenses. It also provides maintenance predictions based on previous service records and current vehicle mileage.
 
-CarCare is a web application designed to help vehicle owners manage their vehicles, maintenance records and expenses in one place.
+## Features
 
-The application uses a React frontend connected to a FastAPI REST API, with SQLAlchemy and SQLite for database management.
+- User registration and login
+- Vehicle and maintenance record CRUD
+- Dashboard and expense tracking
+- Maintenance predictions and service alerts
+- Input validation and user access control
+- Automated testing
+- Docker and PostgreSQL integration
+- GitHub Actions CI pipeline
 
-## Current Version – V0.3
+## Technologies
 
-### Implemented Features
+- **Frontend:** React, TypeScript, Bootstrap, Recharts
+- **Backend:** Python, FastAPI, SQLAlchemy
+- **Database:** SQLite and PostgreSQL
+- **Authentication:** JWT and Argon2
+- **Testing:** pytest
+- **Deployment:** Docker, GitHub Actions and Render
 
-- User registration, login and logout.
-- Secure password hashing using Argon2.
-- JWT authentication with a 30-minute expiration time.
-- Protected API endpoints and user-specific data.
-- Add, view, update and delete vehicles.
-- Store registration numbers, VINs and vehicle mileage.
-- Add, view, update and delete maintenance records.
-- Filter maintenance records by vehicle.
-- Cascade deletion of associated maintenance records.
-- Dashboard displaying vehicle count, record count and total expenses.
-- Server-side input validation.
-- Responsive frontend layout.
-- Automated backend testing.
+## Running Locally
 
-### Maintenance Prediction Library
-
-- Calculate recommended future service dates and mileage.
-- Calculate remaining kilometres and days until the next service.
-- Identify overdue maintenance services.
-- Calculate total maintenance expenses.
-- Identify the latest maintenance record for each service type.
-
-## Technologies Used
-
-- Backend: Python, FastAPI, SQLAlchemy, SQLite and Pydantic.
-- Frontend: React, TypeScript, Vite and CSS.
-- Security: Argon2, JWT and Python-dotenv.
-- Testing: Pytest and FastAPI TestClient.
-- Version Control: Git and GitHub.
-
-## Running the Backend
-
-Navigate to the backend directory and install the dependencies.
+### Backend
 
 ```bash
 cd backend
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-Create a `.env` file using `.env.example` as a reference.
-
-Generate a secret key using:
-
-```bash
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
-Add the generated key to the `.env` file as `SECRET_KEY`.
-
-Start the backend server:
+Create a `.env` file inside the backend directory with a generated `SECRET_KEY`.
 
 ```bash
 python -m uvicorn app.main:app --reload
@@ -67,9 +39,7 @@ python -m uvicorn app.main:app --reload
 
 API documentation: http://localhost:8000/docs
 
-## Running the Frontend
-
-Open a separate terminal from the project root.
+### Frontend
 
 ```bash
 cd frontend
@@ -77,59 +47,64 @@ npm install
 npm run dev
 ```
 
-Frontend: http://localhost:5173
+Open http://localhost:5173
 
-## Automated Testing
+## Running with Docker
 
-The automated test suite covers vehicle and maintenance CRUD operations, input validation, authentication, access control, database relationships and maintenance predictions.
-
-Run the tests from the backend directory:
+Create a `.env` file in the main project directory using `.env.example` as a reference.
 
 ```bash
+docker compose up --build -d
+```
+
+Open http://localhost
+
+To stop the application:
+
+```bash
+docker compose down
+```
+
+## Testing
+
+```bash
+cd backend
 python -m pytest tests/ -v
 ```
 
-A separate temporary SQLite database is used during testing to prevent changes to the development database. All automated tests passed during local development.
+The tests cover CRUD operations, validation, authentication, access control and maintenance calculations.
 
-## Version History
+## Maintenance Library
 
-### V0.1 – Initial Prototype
-- Initial frontend, backend and basic vehicle management.
+The custom maintenance library calculates upcoming service dates, remaining mileage, overdue services and total maintenance costs.
 
-### V0.2 – Database and REST API
-- SQLAlchemy integration, complete CRUD operations and automated API testing.
+Service intervals are general estimates and are not manufacturer-specific.
 
-### V0.3 – Authentication and Maintenance Predictions
-- User authentication, access control, custom maintenance library and extended automated testing.
+## CI/CD and Deployment
 
-## V0.4 - Frontend Dashboard and Analytics
+GitHub Actions is configured to automatically run backend tests, build the frontend and validate Docker images.
 
-This version improves the frontend interface and introduces separate pages for vehicle management, maintenance records, expenses and service alerts.
+Render was selected for cloud deployment using a React Static Site, FastAPI Web Service and PostgreSQL database.
 
-### Implemented Features
+Cloud deployment and CI verification are currently in progress.
 
-- Responsive sidebar navigation.
-- Dashboard with vehicle and maintenance statistics.
-- Monthly expense charts using Recharts.
-- Expense filtering by vehicle.
-- Total and average maintenance cost calculations.
-- Service predictions based on maintenance history.
-- Visual indicators for upcoming and overdue services.
-- Reusable React components.
-- Bootstrap styling and Lucide icons.
+## Development History
 
-The frontend communicates with the FastAPI backend through REST API requests. Existing authentication and access control remain in place.
+| Version | Description |
+|---|---|
+| V0.1 | Initial application prototype |
+| V0.2 | Database, REST API and CRUD operations |
+| V0.3 | Authentication and maintenance library |
+| V0.4 | Dashboard and frontend improvements |
+| V0.5 | Docker, PostgreSQL and CI/CD preparation |
 
-### Remaining Development
+## Development Evidence
 
-- Docker containerisation.
-- PostgreSQL production database.
-- Automated CI/CD pipeline using GitHub Actions.
-- AWS infrastructure using Terraform.
-- Cloud deployment and final application testing.
+Additional development screenshots and testing evidence will be stored in `docs/development-evidence/`.
 
-## Current Limitations
+## Future Improvements
 
-Maintenance predictions use predefined service intervals rather than manufacturer-specific recommendations. Authentication tokens are stored in memory, requiring users to log in again after refreshing. Logout does not revoke previously issued tokens.
-
-The application is currently intended for local development. Cloud deployment and external vehicle history integration are planned for later versions.
+- Vehicle history API integration
+- Manufacturer-specific service intervals
+- Maintenance reminder notifications
+- Additional security and performance testing
