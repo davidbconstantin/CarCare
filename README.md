@@ -2,6 +2,12 @@
 
 CarCare is a web application that allows users to manage their vehicles, maintenance records and expenses. It also provides maintenance predictions based on previous service records and current vehicle mileage.
 
+## Live Application
+
+- Frontend: https://carcare-frontend.onrender.com
+- Backend: https://carcare-vxxy.onrender.com
+- API Documentation: https://carcare-vxxy.onrender.com/docs
+
 ## Features
 
 - User registration and login
@@ -11,7 +17,7 @@ CarCare is a web application that allows users to manage their vehicles, mainten
 - Input validation and user access control
 - Automated testing
 - Docker and PostgreSQL integration
-- GitHub Actions CI pipeline
+- Cloud deployment
 
 ## Technologies
 
@@ -20,7 +26,8 @@ CarCare is a web application that allows users to manage their vehicles, mainten
 - **Database:** SQLite and PostgreSQL
 - **Authentication:** JWT and Argon2
 - **Testing:** pytest
-- **Deployment:** Docker, GitHub Actions and Render
+- **CI/CD:** GitHub Actions
+- **Deployment:** Docker and Render
 
 ## Running Locally
 
@@ -36,8 +43,6 @@ Create a `.env` file inside the backend directory with a generated `SECRET_KEY`.
 ```bash
 python -m uvicorn app.main:app --reload
 ```
-
-API documentation: http://localhost:8000/docs
 
 ### Frontend
 
@@ -59,12 +64,6 @@ docker compose up --build -d
 
 Open http://localhost
 
-To stop the application:
-
-```bash
-docker compose down
-```
-
 ## Testing
 
 ```bash
@@ -76,17 +75,17 @@ The tests cover CRUD operations, validation, authentication, access control and 
 
 ## Maintenance Library
 
-The custom maintenance library calculates upcoming service dates, remaining mileage, overdue services and total maintenance costs.
+The custom Python library calculates upcoming service dates, remaining mileage, overdue services and total maintenance costs.
 
 Service intervals are general estimates and are not manufacturer-specific.
 
-## CI/CD and Deployment
+## CI/CD and Cloud Deployment
 
-GitHub Actions is configured to automatically run backend tests, build the frontend and validate Docker images.
+GitHub Actions automatically runs backend tests, builds the frontend and validates Docker images.
 
-Render was selected for cloud deployment using a React Static Site, FastAPI Web Service and PostgreSQL database.
+The application is deployed on Render using a React Static Site, FastAPI Docker Web Service and managed PostgreSQL database.
 
-Cloud deployment and CI verification are currently in progress.
+Automatic deployment is configured to follow successful CI checks.
 
 ## Development History
 
@@ -96,11 +95,7 @@ Cloud deployment and CI verification are currently in progress.
 | V0.2 | Database, REST API and CRUD operations |
 | V0.3 | Authentication and maintenance library |
 | V0.4 | Dashboard and frontend improvements |
-| V0.5 | Docker, PostgreSQL and CI/CD preparation |
-
-## Development Evidence
-
-Additional development screenshots and testing evidence will be stored in `docs/development-evidence/`.
+| V0.5 | Docker, PostgreSQL, CI/CD and cloud deployment |
 
 ## Future Improvements
 
